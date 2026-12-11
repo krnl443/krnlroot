@@ -1,14 +1,20 @@
-# krnlroot
+# krnlroot Manager (`v0.2.0-guarded`)
 
-A safety-first Android GKI / KernelSU preflight guard, diagnostic utility, and LKM compatibility inspector (`krnlspect`).
+A safety-first KernelSU LKM preflight wrapper, module compatibility inspector (**Krnlspect**), and anti-bootloop guard (**Panic-Guard**) for Android.
 
-## Features
-- **krnlspect Inspector:** Verifies `.ko` ELF magic headers, `aarch64` architecture, and `vermagic` KMI compatibility against the running kernel (`Os.uname()`) in user space before execution.
-- **Native File Picker:** Copies selected `.ko` modules safely into app cache (`ACTION_OPEN_DOCUMENT`) without requiring broad storage permissions.
-- **Panic-Guard Lockfile (`guard.c`):** Prevents automated crash loops by arming a lockfile prior to execution and requiring explicit `--disarm` or `--force` override after an interrupted session.
-- **Device Probe (`--probe`):** Inspects kernel release, memory availability, and runtime environment state.
+> **KERNEL COMPATIBILITY WARNING**
+> This release is built specifically for **`android12-5.10` (`aarch64`)** GKI kernels.
+> Do **not** attempt to run handoff on `android12-5.4`, `android13-5.15`, `android14-6.1`, or `android15-6.6` devices. Releases for additional Android 13–15 kernels may come later.
+
+---
+
+## Key Features
+* **Krnlspect (`.ko` Compatibility Inspector):** Validates ELF magic (`\x7fELF`), `aarch64` architecture, and `vermagic` GKI strings in user space before execution—displaying light blue **`Compatible`** or turquoise **`Incompatible`** directly inside the path bar.
+* **Panic-Guard Lockfile:** Arms a session guard file before execution and automatically locks out repeat runs if an unexpected crash or reboot occurs.
+* **Non-Destructive & OEM-Friendly:** Operates strictly in user space and volatile memory without flashing `/boot`, `/init_boot`, or `/system` partitions, preserving Verified Boot (`vbmeta`) and hardware warranty fuses.
+* **Native Device Probe (`--probe`):** Checks kernel release (`uname -r`), `MemAvailable`, and guard status prior to handoff.
 
 ## Project Structure
-- `app/` — Android UI (`MainActivity.java`, `Krnlspect.java`, XML layouts & resources)
-- `include/` & `src/` — Native C preflight, guardrails, and LKM handoff CLI (`guard.c`, `handoff.c`)
-- `Makefile` — Native ARM64 binary build rules
+* `src/` & `include/` — Native C preflight engine, `Panic-Guard` lockfile logic, and LKM handoff CLI (`libkrnlroot.so`).
+* `app/` — Android UI manager (`MainActivity.java` + `Krnlspect.java`) with native `ACTION_OPEN_DOCUMENT` `.ko` file picker.
+* `release/krnlroot.apk` — Prebuilt signed APK for `android12-5.10` (`arm64-v8a`).

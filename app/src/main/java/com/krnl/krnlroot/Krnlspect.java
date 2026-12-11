@@ -201,7 +201,7 @@ public class Krnlspect {
         String deviceKmi = extractKmiPrefix(Os.uname().release);
         String moduleKmi = extractKmiPrefix(vermagic);
 
-        if (deviceKmi != null && moduleKmi != null && (deviceKmi.equals(moduleKmi) || deviceKmi.split("-")[0].equals(moduleKmi.split("-")[0]))) {
+        if (deviceKmi != null && moduleKmi != null && deviceKmi.equals(moduleKmi)) {
             return new Result(true, "Compatible", "KMI match (" + moduleKmi + ")");
         }
         return new Result(false, "Incompatible",
