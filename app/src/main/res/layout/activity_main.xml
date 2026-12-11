@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#121417"
+    android:orientation="vertical">
+
+    <!-- Top Header Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="#181B20"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp">
+
+        <ImageView
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:src="@drawable/ic_krnlroot"
+            android:contentDescription="krnlroot logo" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:text="krnlroot"
+            android:textColor="#F3F4F6"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#262A31" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:text="Configure KernelSU LKM handoff and Panic-Guard parameters below."
+                android:textColor="#9CA3AF"
+                android:textSize="13sp" />
+
+            <!-- Underlined LKM Path Input -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="KernelSU LKM (.ko) Path:"
+                android:textColor="#D1D5DB"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etKoPath"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginBottom="12dp"
+                android:backgroundTint="#374151"
+                android:hint="e.g. /sdcard/Download/aarch64_android12-5.10_kernelsu.ko"
+                android:inputType="textUri"
+                android:textColor="#E5E7EB"
+                android:textColorHint="#6B7280"
+                android:textSize="13sp" />
+
+            <!-- Checkboxes -->
+            <CheckBox
+                android:id="@+id/cbForceGuard"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:buttonTint="#9CA3AF"
+                android:text="Override Panic-Guard Lockfile (--force)"
+                android:textColor="#D1D5DB"
+                android:textSize="13sp" />
+
+            <!-- Primary Slate Action Button -->
+            <Button
+                android:id="@+id/btnRunRoot"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="12dp"
+                android:backgroundTint="#383E47"
+                android:text="EXECUTE KRNLROOT HANDOFF"
+                android:textColor="#F3F4F6"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <!-- Secondary Split Action Buttons -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnProbe"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="#2E333B"
+                    android:text="RUN PROBE"
+                    android:textColor="#E5E7EB"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnDisarm"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="#2E333B"
+                    android:text="DISARM GUARD"
+                    android:textColor="#E5E7EB"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="16dp"
+                android:background="#262A31" />
+
+            <!-- Telemetry Rows (HyperOne Monospace Status Style) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="krnlroot Engine:"
+                    android:textColor="#9CA3AF"
+                    android:textSize="12sp" />
+                <TextView
+                    android:id="@+id/tvEngineStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="READY (v0.2.0-guarded)"
+                    android:textColor="#34D399"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Target Kernel / KMI:"
+                    android:textColor="#9CA3AF"
+                    android:textSize="12sp" />
+                <TextView
+                    android:id="@+id/tvKernelInfo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="detecting..."
+                    android:textColor="#34D399"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- Monospace Log Console -->
+            <TextView
+                android:id="@+id/tvConsole"
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:background="#0D0F12"
+                android:fontFamily="monospace"
+                android:padding="10dp"
+                android:text="[krnlroot] Ready. Tap RUN PROBE to verify target.\n"
+                android:textColor="#D1D5DB"
+                android:textSize="11sp" />
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

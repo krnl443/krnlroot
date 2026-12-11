@@ -1,0 +1,13 @@
+build/
+out/
+*.apk
+*.dex
+*.class
+*.o
+*.so
+*.zip
+*.pk8
+*.pem
+*.keystore
+*.jks
+.DS_Store
